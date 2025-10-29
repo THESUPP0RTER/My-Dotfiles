@@ -81,11 +81,10 @@ source $ZSH/oh-my-zsh.sh
 # export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
+editor='nvim'
+
+# Set up fzf key bindings and fuzzy completion
+source <(fzf --zsh)
 
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
@@ -101,3 +100,4 @@ source $ZSH/oh-my-zsh.sh
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+alias inv='nvim $(fzf -m --preview="bat --color=always {}")'
