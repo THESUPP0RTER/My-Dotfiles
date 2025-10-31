@@ -92,7 +92,7 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#939393,bold,underline"
 # export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
-editor='nvim'
+export EDITOR='nvim'
 
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
@@ -111,7 +111,7 @@ source <(fzf --zsh)
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-alias inv="nvim $(fzf -m --preview='bat --color=always {}')"
+alias inv='nvim $(fzf -m --preview="bat --color=always {}")'
 
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
