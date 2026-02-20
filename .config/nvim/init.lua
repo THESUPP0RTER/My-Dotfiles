@@ -182,6 +182,22 @@ vim.keymap.set('n', '<leader>rn', function()
   vim.o.relativenumber = not vim.o.relativenumber
 end, { desc = 'Toggle [R]elative [N]umbers' })
 
+-- Open all git modified files as buffers
+
+vim.api.nvim_create_user_command('GitModified', function()
+  local output = vim.fn.systemlist 'git diff --name-only HEAD'
+  local count = 0
+  for _, file in ipairs(output) do
+    if file ~= '' and vim.fn.filereadable(file) == 1 then
+      vim.cmd('badd ' .. vim.fn.fnameescape(file))
+      count = count + 1
+    end
+  end
+  print('Loaded ' .. count .. ' modified files')
+end, {})
+
+vim.keymap.set('n', '<leader>gm', '<cmd>GitModified<CR>', { desc = '[G]it [M]odified files' })
+
 -- Toggle comments
 vim.keymap.set('n', '<leader>cc', 'gcc', { desc = 'Toggle [C]omment', remap = true })
 vim.keymap.set('v', '<leader>cc', 'gc', { desc = 'Toggle [C]omment', remap = true })
@@ -1006,6 +1022,7 @@ require('lazy').setup({
         'tsx',
         'css',
         'json',
+        'yaml',
       },
       -- Autoinstall languages that are not installed
       auto_install = true,
@@ -1026,6 +1043,24 @@ require('lazy').setup({
     --    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
   },
 
+  {
+    {
+      'MeanderingProgrammer/render-markdown.nvim',
+      dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' }, -- if you use the mini.nvim suite
+      -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.icons' },        -- if you use standalone mini plugins
+      -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
+      ---@module 'render-markdown'
+      ---@type render.md.UserConfig
+      opts = {},
+    },
+  },
+
+  {
+    'iamcco/markdown-preview.nvim',
+    cmd = { 'MarkdownPreviewToggle', 'MarkdownPreview', 'MarkdownPreviewStop' },
+    ft = { 'markdown' },
+    build = 'cd app && npx --yes yarn install',
+  },
   -- The following comments only work if you have downloaded the kickstart repo, not just copy pasted the
   -- init.lua. If you want these files, they are in the repository, so you can just download them and
   -- place them in the correct locations.
